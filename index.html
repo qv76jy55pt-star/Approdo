@@ -2,7 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:; font-src data:; script-src 'sha256-W2MttuRAIDnJcQOSr9Gg5ezfg9SAHLOBHkk02aWw+k0=' 'sha256-NxuMLzrBLNwmFmnFvvh5R7kpUQ0TWITTBSLWMSaLKCw='; style-src 'sha256-uZJARVmAexWvWKCMbCTnjMavpu8QubNU1mgrDkfqrr0='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:; font-src data:; script-src 'sha256-W2MttuRAIDnJcQOSr9Gg5ezfg9SAHLOBHkk02aWw+k0=' 'sha256-KfHfZCZ2ZFvRlRQP10AlenNEBn1dnSEJmxaswoBCKxU='; style-src 'sha256-98gqA6gjHCzNf1zzJlcGFLbp8VtHmZ7zOUtNbF+atL8='">
+<meta name="copyright" content="© 2026 Filippo Amicone — Approdo. Diritti riservati sulle parti originali tutelabili.">
+<!-- Approdo di Filippo Amicone | AP-WEB-2026-01
+     Codice proprietario nelle sue parti originali tutelabili.
+     Nessuna licenza di riuso è concessa al pubblico per tali parti.
+     Restano salvi gli usi consentiti dalla legge e le licenze di terzi indicate nei Crediti.
+-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Approdo | Consulenza strategica e finanziaria per PMI</title>
 <meta name="description" content="Affianchiamo le PMI nelle decisioni su cassa, margini e investimenti. Con il metodo BGS seguiamo ogni intervento fino alla verifica dei risultati.">
@@ -795,7 +801,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 /* Copertina */
 html.arriving,html.playing-case{overflow:hidden;overscroll-behavior:none}
 .arriving #welcome{touch-action:manipulation;color:#fff8f1}
-.gate{display:grid;place-items:center;gap:clamp(35px,7svh,78px);position:relative;transform:translateY(3svh)}
+.gate{display:grid;place-items:center;grid-row-gap:35px;gap:clamp(35px,7vh,78px);gap:clamp(35px,7svh,78px);position:relative;transform:translateY(3svh)}
 #welcome .gate>svg{animation:none;width:clamp(94px,min(11vw,22svh),178px)}
 #welcome .gate>svg path{animation:stroke-in 4s cubic-bezier(.45,0,.2,1) infinite;stroke-linejoin:round}
 #welcome .gate>svg path+path{animation:pulse-in 4s cubic-bezier(.45,0,.2,1) infinite}
@@ -1501,6 +1507,48 @@ html:not(.js) #menu,html:not(.js) [data-open-ai],html:not(.js) #pin{display:none
 @media(forced-colors:active){
  #intelligence .ai-controls button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 }
+/* BGS · solo i comandi di confronto sotto il grafico */
+#examples .case-tools :is(.advance:not(.replay),.plans button){
+ justify-content:center;border-radius:50px;border:1px solid #ffe4d765;
+ color:#fff9f3;background:linear-gradient(135deg,#fff1e625,#ffefea09 52%,#ffcdb91c),#32091836;
+ box-shadow:inset 0 1px 1.5px #fff4,inset 0 -1px 2px #fff1,0 3px 9px #2b061322;
+ -webkit-backdrop-filter:blur(16px) saturate(135%);backdrop-filter:blur(16px) saturate(135%);
+ transition:background-color .32s,border-color .32s,box-shadow .32s;
+}
+#examples .advance:not(.replay){padding:3px 13px 3px 17px;max-width:100%;letter-spacing:-.01em}
+#examples .advance:not(.replay) span{flex:none;color:#ffe4bb}
+#examples .case-tools .plans{gap:clamp(5px,1.6vw,10px)}
+#examples .case-tools .plans button{
+ flex:1 1 0;padding:3px 6px;gap:6px;text-align:center;overflow-wrap:anywhere;
+}
+#examples .case-tools .plans button::before{
+ width:10px;height:10px;border:1px solid #fff9f3b3;border-radius:50%;background:transparent;
+}
+#examples .case-tools .plans button[aria-pressed=true]{
+ border-color:#ffecd9c9;background-color:#ffdec82e;
+ box-shadow:inset 0 1px 2px #fff7,inset 0 -1px 3px #fff2,0 3px 8px #2c09152e;
+}
+#examples .case-tools .plans button[aria-pressed=true]::before{
+ background:#ffe4bb;border-color:#ffe4bb;box-shadow:inset 0 0 0 2px #77384a;
+}
+@media(hover:hover){
+ #examples .case-tools :is(.advance:not(.replay),.plans button[aria-pressed=false]):hover{
+  background-color:#fffbf01c;border-color:#fff9f3b3;
+ }
+}
+@media(max-width:360px),(orientation:landscape) and (max-width:680px){
+ #examples .case-tools .plans button{padding:2px 4px;gap:4px}
+ #examples .advance:not(.replay){padding-inline:10px}
+}
+@media(prefers-reduced-transparency:reduce){
+ #examples .case-tools :is(.advance:not(.replay),.plans button){
+  background:#591e31;-webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+ #examples .case-tools .plans button[aria-pressed=true]{background:#884556}
+}
+@media(forced-colors:active){
+ #examples .plans button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+}
 </style>
 </head>
 <body>
@@ -1707,6 +1755,7 @@ html:not(.js) #menu,html:not(.js) [data-open-ai],html:not(.js) #pin{display:none
   <div class="foot-end"><span>© 2026 Approdo</span><span>P. IVA 04173800121 <b>·</b> REA VA-407148</span><span class="foot-legal"><a href="#privacy" id="privacy-link">Privacy e cookie</a><a href="#crediti" id="credits-link">Crediti</a></span></div>
   <section tabindex="-1" id="crediti" aria-labelledby="credits-title">
    <h2 id="credits-title">Crediti</h2>
+   <p><strong>© 2026 Filippo Amicone · Approdo.</strong> Tutti i diritti riservati sulle parti originali tutelabili del codice e dei contenuti. Restano salvi gli usi consentiti dalla legge e le licenze dei materiali di terzi indicati di seguito.</p>
    <p>La fotografia della vela è di <a href="https://www.pexels.com/photo/close-up-of-sailboat-sails-15186503/" target="_blank" rel="noopener noreferrer">Airam Dato-on</a>, su <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels</a>.</p>
    <p>Le tre opere del metodo BGS provengono dal Metropolitan Museum of Art di New York. Le riproduzioni sono disponibili in <a href="https://www.metmuseum.org/hubs/open-access" target="_blank" rel="noopener noreferrer">Open Access</a> con licenza <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. Le inquadrature si adattano allo schermo.</p>
    <p>Auguste Renoir, <a href="https://www.metmuseum.org/art/collection/search/437426" target="_blank" rel="noopener noreferrer"><em>View of the Seacoast near Wargemont in Normandy</em></a>, 1880.</p>
@@ -1934,6 +1983,8 @@ filigree($('end-tide'),false);
 (()=>{
  const hero=$('hero'),sail=$('sail'),title=hero.querySelector('.hero-copy'),point=title.querySelector('.title-dot'),bloom=$('bloom'),team=$('prospettiva');
  const portal=$('thread'),ctx=portal.getContext('2d');
+ const iphone=/iPhone/.test(navigator.userAgent);
+ if(iphone)bloom.style.transformOrigin='0 0';
  let distance=1,raf=0,extra=0,previous=-1;
  let edges=[],radius=0,reach=0;
  function measure(){
@@ -1971,19 +2022,32 @@ filigree($('end-tide'),false);
   const q=ease(clamp((prog-start)/(end-start),0,1));
   title.style.opacity=String(1-ease(clamp(prog/.28,0,1)));
   sail.style.transform='scale('+(1+.09*Math.min(prog,end))+')';
-  // Ritaglio in coordinate locali, senza ingrandire un livello oltre il viewport.
+  // Su iPhone muovi e scala il rettangolo visibile senza ridisegnare il ritaglio.
   const half=radius+(reach-radius)*q;
   bloom.style.visibility=prog>.015?'visible':'hidden';
-  bloom.style.clipPath=covered?'inset(0px)':'inset('+edges.map(side=>Math.max(0,side-half)+'px').join(' ')+')';
+  if(iphone){
+   const [y,right,bottom,x]=edges,w=x+right,h=y+bottom;
+   const left=Math.max(0,x-half),top=Math.max(0,y-half);
+   const sx=(Math.min(w,x+half)-left)/w,sy=(Math.min(h,y+half)-top)/h;
+   bloom.style.transform=covered?'none':'translate3d('+left+'px,'+top+'px,0) scale('+sx+','+sy+')';
+  }else{
+   bloom.style.clipPath=covered?'inset(0px)':'inset('+edges.map(side=>Math.max(0,side-half)+'px').join(' ')+')';
+  }
   const reveal=ease(clamp((prog-end)/.18,0,1));
   team.style.setProperty('--enter-team',String(reveal));
   team.style.setProperty('--lift',(-.34*distance*(1-prog)*reveal)+'px');
  }
  function queue(){if(!raf)raf=requestAnimationFrame(update)}
- addEventListener('resize',measure);addEventListener('scroll',queue,{passive:true});
+ // Le barre mobili di Safari possono cambiare innerHeight senza variare la scena.
+ if(!iphone||!window.ResizeObserver)addEventListener('resize',measure);
+ addEventListener('scroll',queue,{passive:true});
  addEventListener('approdo-ready',measure);
  reduceMotion.addEventListener('change',measure);if(document.fonts)document.fonts.ready.then(measure);measure();
- if(window.ResizeObserver)new ResizeObserver(measure).observe(hero);
+ if(window.ResizeObserver){
+  const observer=new ResizeObserver(measure);
+  observer.observe(hero);
+  if(iphone)observer.observe($('small-viewport'));
+ }
  const view=matchMedia('(max-width:680px)');
  function foot(){
   document.querySelectorAll('footer details').forEach(el=>{
