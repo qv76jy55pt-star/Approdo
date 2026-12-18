@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:; font-src data:; script-src 'sha256-W2MttuRAIDnJcQOSr9Gg5ezfg9SAHLOBHkk02aWw+k0=' 'sha256-rQ2QYsZ2n/2KTZz6jAXoobIXW/0VP9XHmtvVDPZo51Y='; style-src 'sha256-O5KdQxoOexe4YBp+dAE8LbczdiRZG1+p7b3ofvgrnSg='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; img-src data:; font-src data:; script-src 'sha256-W2MttuRAIDnJcQOSr9Gg5ezfg9SAHLOBHkk02aWw+k0=' 'sha256-oT/j2V7r3qq2qrrkqhm0v3nT71OuIEoGv3LqiauAhn4='; style-src 'sha256-pGG6vdglt/KIP/Ep6yIlk1aBjXuwW2fjthXPHw983WA='">
 <meta name="copyright" content="© 2026 Filippo Amicone — Approdo. Diritti riservati sulle parti originali tutelabili.">
 <!-- Approdo di Filippo Amicone | AP-WEB-2026-01
      Codice proprietario nelle sue parti originali tutelabili.
@@ -680,13 +680,10 @@ html:not(.js) .rv{opacity:1;transform:none}
  .salon-story{margin-top:min(4svh,32px)}
 }
 .case-shell{width:100%;margin:auto;max-width:1280px}
-.case-head,.case-body,.case-tools,.choice,.steps,.bar{display:flex;align-items:center}
+.case-head,.case-body,.case-tools,.steps,.bar{display:flex;align-items:center}
 .case-head{justify-content:space-between;margin-bottom:clamp(18px,5svh,64px);gap:18px}
 .case-head .lb{margin:0;color:#f5dcd2}
-.choice{padding:4px;gap:2px;border-radius:32px;background:#ffddcf0d;border:1px solid #fff3;box-shadow:inset 0 1px 3px #fff1,0 6px 26px #39101e11}
-.choice button{min-height:40px;padding:8px 17px;border-radius:30px;font:500 14px/1.2 var(--ss);letter-spacing:-.01em;color:#f4dfdf;transition:background .38s,color .38s}
-.choice button:hover{background:#ffffff14}
-.choice [aria-pressed=true],.choice [aria-pressed=true]:hover{color:var(--deep);background:var(--iv);box-shadow:0 2px 6px #360d1726}
+.choice button{min-height:40px;padding:8px 17px;font:500 14px/1.2 var(--ss);letter-spacing:-.01em}
 .case-body{justify-content:space-between;gap:5%}
 .case-copy{flex:1 1 43%;min-width:0}
 .case-plot{flex:1 1 52%;min-width:0;background:linear-gradient(125deg,#2c071255,#2c071237);border:1px solid #ffede52b;border-radius:8px;padding:clamp(16px,2.1vw,32px)}
@@ -707,7 +704,8 @@ html:not(.js) .rv{opacity:1;transform:none}
 #ch .gained{fill:#ffebc5}
 .case-tools{justify-content:flex-end;margin-top:14px;min-height:44px;border-top:1px solid #ffede530;padding-top:10px}
 #examples .case-tools [hidden]{display:none}
-.plans{width:100%;--segments:2}
+.choice,.plans{--segments:2}
+.plans{width:100%}
 .plans button,.advance{display:inline-flex;font-weight:500;align-items:center;gap:9px;font-size:14px;padding:6px 0;border-radius:0;min-height:42px}
 .advance span{display:grid;place-items:center;transition:transform .4s}
 .advance:not(.replay) svg:last-child,.advance.replay svg:first-child{display:none}
@@ -742,8 +740,8 @@ html:not(.js) .rv{opacity:1;transform:none}
 @media(max-width:540px){
  dialog#examples .pk{padding:calc(79px + env(safe-area-inset-top)) 5% max(14px,env(safe-area-inset-bottom))}
  .case-head{gap:11px;margin-bottom:7px}
- .choice{padding:3px;align-self:stretch}
- .choice button{flex:1 0 auto;padding:7px 8px;min-height:36px;font-size:13px}
+ .choice{align-self:stretch}
+ .choice button{padding:7px 8px;min-height:36px;font-size:13px}
  #case-name{font-size:11px}
  .steps{margin-bottom:6px}.steps button{min-height:38px}
  #case-detail{font-size:15px;line-height:1.4;margin-top:12px;min-height:5.6em}
@@ -937,7 +935,6 @@ dialog#examples .pk{min-height:100%;display:flex;align-items:center;padding:clam
  #examples .case-head{flex-direction:column;align-items:stretch}
  #examples .dismiss{position:static;width:38px;height:38px;font-size:23px}
  #examples .choice{margin:0;width:100%;align-self:center}
- #examples .choice button{flex:1}
  #examples .playback{justify-content:space-between;margin-bottom:15px;gap:13px}
  #examples .steps{flex:1;gap:10px}
  #examples .steps button{min-width:0;padding-inline:0;flex:1}
@@ -1037,19 +1034,20 @@ dialog#examples .pk{min-height:100%;display:flex;align-items:center;padding:clam
  .ai-portal>span{font-size:14px}
  .ai-portal em{font-size:21px}
 }
-/* Selettore continuo condiviso tra le fasi e le due alternative. */
+/* Selettore condiviso tra esempi, fasi e alternative. */
 #phase-hint{margin-bottom:10px;font:400 13px/1.4 var(--ss);color:#f4d8d1;letter-spacing:.004em}
 #examples .playback{gap:12px;width:min(100%,407px)}
-#examples :is(.steps,.plans){--pad:4px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--segments,3),minmax(0,1fr));align-items:stretch;gap:0;flex:1;min-width:0;max-width:none;padding:var(--pad);
+#examples :is(.steps,.plans){flex:1;max-width:none}
+#examples .segments{--pad:4px;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--segments,3),minmax(0,1fr));align-items:stretch;gap:0;min-width:0;padding:var(--pad);
  border:1px solid #ffe4d75e;border-radius:50px;background:linear-gradient(120deg,#ffdfdb26,#fff0ea09 46%,#ffcdb916),#23041026;
  box-shadow:inset 0 1px 1.6px #fff3,inset 0 -1px 2px #fff1,0 8px 18px #2b061315;
  -webkit-backdrop-filter:blur(16px) saturate(135%);backdrop-filter:blur(16px) saturate(135%)}
-#examples :is(.steps,.plans):before{content:'';position:absolute;z-index:-1;inset:var(--pad) auto var(--pad) var(--pad);width:calc((100% - 2 * var(--pad))/var(--segments,3));border-radius:50px;background:linear-gradient(163deg,#fffcfa42,#fff1dc1a);box-shadow:inset 0 1px 1px #fff8,inset 0 0 0 1px #fff2,0 3px 8px #2c09152e;transform:translateX(calc(100% * var(--stage,0)));transition:transform .52s var(--ease)}
-#examples :is(.steps,.plans) button{min-width:0;border:0;border-radius:40px;justify-content:center;color:#f8e4de;transition:color .35s,background .4s}
+#examples .segments:before{content:'';position:absolute;z-index:-1;inset:var(--pad) auto var(--pad) var(--pad);width:calc((100% - 2 * var(--pad))/var(--segments,3));border-radius:50px;background:linear-gradient(163deg,#fffcfa42,#fff1dc1a);box-shadow:inset 0 1px 1px #fff8,inset 0 0 0 1px #fff2,0 3px 8px #2c09152e;transform:translateX(calc(100% * var(--stage,0)));transition:transform .52s var(--ease)}
+#examples .segments button{min-width:0;border:0;border-radius:40px;justify-content:center;color:#f8e4de;transition:color .35s,background .4s}
 #examples .steps button{min-height:41px;padding:0 3px;font:500 14px/1.2 var(--ss)}
-#examples :is(.steps,.plans) button:hover{background:#fffbf012}
-#examples :is(.steps,.plans) button:focus-visible{outline-offset:1px}
-#examples :is(.steps,.plans) [aria-pressed=true]{color:white}
+#examples .segments button:hover{background:#fffbf012}
+#examples .segments button:focus-visible{outline-offset:1px}
+#examples .segments [aria-pressed=true]{color:white}
 #examples .steps button:after{bottom:3px;left:25%;width:calc(var(--played,0%) * .5);height:1.75px;border-radius:4px;background:#ffe4bb;opacity:0}
 #examples .steps button[aria-pressed=true]:after{opacity:1}
 #examples #play{width:44px;height:44px;background:linear-gradient(145deg,#fff2,#fff0);box-shadow:inset 0 1px 1px #fff4}
@@ -1064,7 +1062,7 @@ dialog#examples .pk{min-height:100%;display:flex;align-items:center;padding:clam
 }
 @media(max-width:370px),(orientation:landscape) and (max-width:760px){
  #examples .steps button{font-size:12px;min-height:34px}
- #examples :is(.steps,.plans){--pad:3px}
+ #examples .segments{--pad:3px}
  #examples #play{width:36px;height:36px}
  #examples .playback{gap:6px}
 }
@@ -1519,13 +1517,13 @@ html:not(.js) #menu,html:not(.js) [data-open-ai],html:not(.js) #pin{display:none
  #examples .advance:not(.replay){padding-inline:10px}
 }
 @media(prefers-reduced-transparency:reduce){
- #examples .case-tools .advance:not(.replay),#examples :is(.steps,.plans){
+ #examples .case-tools .advance:not(.replay),#examples .segments{
   background:#591e31;-webkit-backdrop-filter:none;backdrop-filter:none;
  }
- #examples :is(.steps,.plans):before{background:#884556}
+ #examples .segments:before{background:#884556}
 }
 @media(forced-colors:active){
- #examples :is(.steps,.plans) [aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+ #examples .segments [aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
 }
 </style>
 </head>
@@ -1608,7 +1606,7 @@ html:not(.js) #menu,html:not(.js) [data-open-ai],html:not(.js) #pin{display:none
   <div class="case-shell">
    <div class="case-head">
     <div class="top-demo"><h2 class="lb" id="case-name">Il metodo BGS in pratica</h2><button class="dismiss" type="button" aria-label="Chiudi esempio" autofocus>×</button></div>
-    <div class="choice" role="group" aria-label="Scegli un esempio">
+    <div class="choice segments" role="group" aria-label="Scegli un esempio">
      <button type="button" aria-pressed="true" data-demo="cash">Cassa a 13 settimane</button>
      <button type="button" aria-pressed="false" data-demo="margin">Marginalità clienti</button>
     </div>
@@ -1616,7 +1614,7 @@ html:not(.js) #menu,html:not(.js) [data-open-ai],html:not(.js) #pin{display:none
    <div class="case-body">
     <div class="case-copy">
      <p id="phase-hint">Seleziona una fase <span>o segui la simulazione</span></p>
-     <div class="playback"><div class="steps" role="group" aria-label="Fase del metodo" aria-describedby="phase-hint">
+     <div class="playback"><div class="steps segments" role="group" aria-label="Fase del metodo" aria-describedby="phase-hint">
       <button type="button" aria-pressed="true">Posizione</button>
       <button type="button" aria-pressed="false">Rotta</button>
       <button type="button" aria-pressed="false">Approdo</button>
@@ -1708,7 +1706,7 @@ html:not(.js) #menu,html:not(.js) [data-open-ai],html:not(.js) #pin{display:none
       </g>
      </svg>
      <div class="case-tools">
-      <div class="plans" role="group" aria-label="Scegli quale alternativa simulare" hidden>
+      <div class="plans segments" role="group" aria-label="Scegli quale alternativa simulare" hidden>
        <button type="button" aria-pressed="true">Anticipare un incasso</button>
        <button type="button" aria-pressed="false">Posticipare un pagamento</button>
       </div>
@@ -1961,19 +1959,35 @@ filigree($('end-tide'),false);
 (()=>{
  const hero=$('hero'),sail=$('sail'),title=hero.querySelector('.hero-copy'),point=title.querySelector('.title-dot'),bloom=$('bloom'),team=$('prospettiva');
  const portal=$('thread'),ctx=portal.getContext('2d');
- const iphone=/iPhone/.test(navigator.userAgent);
- if(iphone)bloom.style.transformOrigin='0 0';
+ // Il punto si espande solo nelle finestre desktop orizzontali con mouse o trackpad.
+ const desktop=matchMedia('(min-width:981px) and (min-height:541px) and (orientation:landscape) and (hover:hover) and (pointer:fine)');
+ const limited=matchMedia('(any-pointer:coarse), (update:slow)');
  let distance=1,raf=0,extra=0,previous=-1;
  let edges=[],radius=0,reach=0;
+ function stopZoom(){
+  removeEventListener('scroll',queue);
+  cancelAnimationFrame(raf);raf=0;
+  hero.classList.remove('flow','past','covered');
+  hero.style.removeProperty('--pin-top');
+  title.style.opacity='';sail.style.transform='';
+  bloom.style.visibility='';bloom.style.clipPath='';
+  team.style.removeProperty('--lift');team.style.removeProperty('--enter-team');
+  refresh();
+ }
  function measure(){
+  if(!desktop.matches||limited.matches||reduceMotion.matches){
+   if(hero.classList.contains('flow'))stopZoom();
+   return;
+  }
   const h=hero.getBoundingClientRect(),p=point.getBoundingClientRect();
-  // L'altezza minima del browser resta stabile anche quando spariscono le barre di Safari.
   const viewport=$('small-viewport').getBoundingClientRect().height||innerHeight;
   extra=Math.max(0,h.height-viewport);
+  if(extra>=viewport*.62){stopZoom();return}
   distance=Math.max(1,h.height-extra);
-  previous=-1;
+  cancelAnimationFrame(raf);raf=0;previous=-1;
   hero.style.setProperty('--pin-top',-extra+'px');
-  hero.classList.toggle('flow',!reduceMotion.matches&&extra<viewport*.62);
+  hero.classList.add('flow');
+  addEventListener('scroll',queue,{passive:true});
   const x=p.left-h.left+p.width/2,y=p.top-h.top+p.height/2;
   edges=[y,h.width-x,h.height-y,x];
   radius=p.width/2;
@@ -1985,47 +1999,32 @@ filigree($('end-tide'),false);
   const prog=clamp((scrollY-extra)/distance,0,1);
   if(prog===previous)return;
   previous=prog;
-  const flow=hero.classList.contains('flow');
   const start=.028, end=.368;
-  const covered=flow&&prog>=end;
+  const covered=prog>=end;
   const wasCovered=hero.classList.contains('covered');
   hero.classList.toggle('covered',covered);
   const wasPast=hero.classList.contains('past');
-  hero.classList.toggle('past',flow&&prog>.28);
+  hero.classList.toggle('past',prog>.28);
   if(wasPast!==hero.classList.contains('past')||wasCovered!==covered)navTone();
-  if(!flow){
-   title.style.opacity='';sail.style.transform='';bloom.style.visibility='hidden';
-   team.style.removeProperty('--lift');team.style.removeProperty('--enter-team');return;
-  }
   const q=ease(clamp((prog-start)/(end-start),0,1));
   title.style.opacity=String(1-ease(clamp(prog/.28,0,1)));
   sail.style.transform='scale('+(1+.09*Math.min(prog,end))+')';
-  // Su iPhone muovi e scala il rettangolo visibile senza ridisegnare il ritaglio.
   const half=radius+(reach-radius)*q;
   bloom.style.visibility=prog>.015?'visible':'hidden';
-  if(iphone){
-   const [y,right,bottom,x]=edges,w=x+right,h=y+bottom;
-   const left=Math.max(0,x-half),top=Math.max(0,y-half);
-   const sx=(Math.min(w,x+half)-left)/w,sy=(Math.min(h,y+half)-top)/h;
-   bloom.style.transform=covered?'none':'translate3d('+left+'px,'+top+'px,0) scale('+sx+','+sy+')';
-  }else{
-   bloom.style.clipPath=covered?'inset(0px)':'inset('+edges.map(side=>Math.max(0,side-half)+'px').join(' ')+')';
-  }
+  bloom.style.clipPath=covered?'inset(0px)':'inset('+edges.map(side=>Math.max(0,side-half)+'px').join(' ')+')';
   const reveal=ease(clamp((prog-end)/.18,0,1));
   team.style.setProperty('--enter-team',String(reveal));
   team.style.setProperty('--lift',(-.34*distance*(1-prog)*reveal)+'px');
  }
  function queue(){if(!raf)raf=requestAnimationFrame(update)}
- // Le barre mobili di Safari possono cambiare innerHeight senza variare la scena.
- if(!iphone||!window.ResizeObserver)addEventListener('resize',measure);
- addEventListener('scroll',queue,{passive:true});
- addEventListener('approdo-ready',measure);
- reduceMotion.addEventListener('change',measure);if(document.fonts)document.fonts.ready.then(measure);measure();
+ for(const query of [desktop,limited,reduceMotion])query.addEventListener('change',measure);
+ addEventListener('approdo-ready',()=>{measure();refresh()},{once:true});
+ if(document.fonts)document.fonts.ready.then(measure);
  if(window.ResizeObserver){
   const observer=new ResizeObserver(measure);
-  observer.observe(hero);
-  if(iphone)observer.observe($('small-viewport'));
- }
+  observer.observe(hero);observer.observe($('small-viewport'));
+ }else addEventListener('resize',measure);
+ measure();
  const view=matchMedia('(max-width:680px)');
  function foot(){
   document.querySelectorAll('footer details').forEach(el=>{
@@ -2188,7 +2187,10 @@ filigree($('end-tide'),false);
  let playing=false,elapsed=0,stamp=0,trigger=null,wasActive=false;
  const duration=[10500,14500,12500];
  const starts=[...document.querySelectorAll('[data-example]')];
- function mark(buttons,on){buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===on)))}
+ function mark(buttons,on){
+  buttons[0].parentElement.style.setProperty('--stage',on);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===on)));
+ }
  function render(){
   const item=story[mode][phase],select=v=>Array.isArray(v)?v[choice]:v;
   mark(demos,mode);mark(steps,phase);mark(plans,choice);
@@ -2203,9 +2205,7 @@ filigree($('end-tide'),false);
   next.hidden=phase===1;
   next.firstChild.nodeValue=phase===0?'Confronta le alternative ':'Rivedi l’esempio ';
   next.classList.toggle('replay',phase!==0);
-  const selector=plans[0].parentElement;
-  selector.hidden=phase!==1;
-  selector.style.setProperty('--stage',choice);
+  plans[0].parentElement.hidden=phase!==1;
   plans.forEach((b,i)=>b.textContent=(mode?['Rivedere il prezzo','Ottimizzare il processo']:['Anticipare un incasso','Posticipare un pagamento'])[i]);
   $('cg').setAttribute('opacity',mode?0:1);$('bg2').setAttribute('opacity',mode?1:0);
   $('amount').textContent=phase?'+'+euro(variants[choice][7]):'−25.000 €';
@@ -2229,7 +2229,6 @@ filigree($('end-tide'),false);
   phase=i;elapsed=0;
   started=stamp=performance.now();pin.dataset.drawn='no';
   if(!phase){drawTime=barTime=started}
-  pin.querySelector('.steps').style.setProperty('--stage',i);
   render();
   if(wasFocused&&wasFocused.closest('[hidden]'))steps[i].focus({preventScroll:true});
   steps.forEach((b,j)=>b.style.setProperty('--played',j<i?'100%':'0%'));
@@ -2316,7 +2315,7 @@ filigree($('end-tide'),false);
  }
  bindSelector(steps,i=>{show(i);onPlay(false)});
  bindSelector(plans,i=>{choice=i;show(1);onPlay(playing)});
- demos.forEach((b,i)=>b.onclick=()=>choose(i));
+ bindSelector(demos,choose);
  next.onclick=()=>{const i=phase===0?1:0;show(i);onPlay(!reduceMotion.matches);steps[i].focus({preventScroll:true})};
  document.addEventListener('visibilitychange',()=>{
   if(!pin.open)return;
